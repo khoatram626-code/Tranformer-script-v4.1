@@ -247,9 +247,37 @@ taoToolBA2 = function()
     local t = Instance.new("Tool", player.Backpack); t.Name, t.Grip = "Bien Ap Phu MOT", CFrame.new(0, -0.4, 0.3)
     local h = Instance.new("Part", t); h.Name, h.Size, h.Color, h.Material = "Handle", Vector3.new(1.6, 1.4, 0.8), Color3.fromRGB(75, 80, 85), Enum.Material.Metal
     local cuon = Instance.new("Part", t); cuon.Size, cuon.Color, cuon.Material, cuon.CanCollide, cuon.Massless = Vector3.new(0.9, 1.0, 1.05), Color3.fromRGB(200, 115, 50), Enum.Material.CorrodedMetal, false, true; cuon.CFrame = h.CFrame; local w = Instance.new("WeldConstraint", cuon); w.Part0, w.Part1 = h, cuon
-    t.Activated:Connect(function() if hrp and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganBA2() end end)
+        t.Activated:Connect(function() if hrp and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganBA2() end end)
 end
-and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganHanDiem() end end)
+taoToolDen = function()
+    local t = Instance.new("Tool", player.Backpack); t.Name = "Bong Den 12V"
+    local h = Instance.new("Part", t); h.Name, h.Size, h.Shape, h.Material, h.Color, h.Transparency = "Handle", Vector3.new(1.2,1.2,1.2), Enum.PartType.Ball, Enum.Material.Glass, denBiChay and Color3.fromRGB(30,30,30) or Color3.fromRGB(255,220,130), 0.3
+    t.Activated:Connect(function() if hrp and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganDen() end end)
+end
+taoToolMotor = function()
+    local t = Instance.new("Tool", player.Backpack); t.Name = "Motor Quat 12V"
+    local h = Instance.new("Part", t); h.Name, h.Size, h.Shape, h.Material, h.Color = "Handle", Vector3.new(1.5,1.1,1.1), Enum.PartType.Cylinder, Enum.Material.Metal, motorBiChay and Color3.fromRGB(25,25,28) or Color3.fromRGB(40,100,160)
+    t.Activated:Connect(function() if hrp and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganMotor() end end)
+end
+taoToolTu = function()
+    local t = Instance.new("Tool", player.Backpack); t.Name, t.Grip = "Dan Tu Cao Ap", CFrame.new(0, -0.3, 0.4) * CFrame.Angles(math.rad(-15), 0, 0)
+    local h = Instance.new("Part", t); h.Name, h.Size, h.Shape, h.Material, h.Color = "Handle", Vector3.new(1.5,0.75,0.75), Enum.PartType.Cylinder, Enum.Material.SmoothPlastic, Color3.fromRGB(20,45,105)
+    local function ct(sz, off, col, mat, sh)
+        local p = Instance.new("Part", t); p.Size, p.Color, p.Material, p.CanCollide, p.Massless = sz, col, mat or Enum.Material.Metal, false, true
+        if sh then p.Shape = sh end; p.CFrame = h.CFrame * off; local w = Instance.new("WeldConstraint", p); w.Part0, w.Part1 = h, p
+    end
+    ct(Vector3.new(1.5,0.75,0.75), CFrame.new(0,0,0.8), Color3.fromRGB(20,45,105), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder); ct(Vector3.new(0.08,0.72,0.72), CFrame.new(0.76,0,0), Color3.fromRGB(215,220,225), nil, Enum.PartType.Cylinder); ct(Vector3.new(0.08,0.72,0.72), CFrame.new(0.76,0,0.8), Color3.fromRGB(215,220,225), nil, Enum.PartType.Cylinder); ct(Vector3.new(0.7,0.1,0.1), CFrame.new(-1.05,0,0.15), Color3.fromRGB(230,175,65)); ct(Vector3.new(0.7,0.1,0.1), CFrame.new(-1.05,0,0.65), Color3.fromRGB(230,175,65))
+    t.Activated:Connect(function() if hrp and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganTu() end end)
+end
+taoToolMayso = function()
+    local t = Instance.new("Tool", player.Backpack); t.Name = "Lo Xo Mayso"
+    local h = Instance.new("Part", t); h.Name, h.Size, h.Shape, h.Material, h.Color = "Handle", Vector3.new(1.6, 0.6, 0.6), Enum.PartType.Cylinder, Enum.Material.Metal, Color3.fromRGB(120, 125, 130)
+    t.Activated:Connect(function() if hrp and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganMayso() end end)
+end
+taoToolHan = function()
+    local t = Instance.new("Tool", player.Backpack); t.Name = "Kep Han Diem"
+    local h = Instance.new("Part", t); h.Name, h.Size, h.Material, h.Color = "Handle", Vector3.new(0.5, 0.4, 1.8), Enum.Material.Metal, Color3.fromRGB(225, 115, 55)
+    t.Activated:Connect(function() if hrp and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganHanDiem() end end)
 end
 taoToolTesla = function()
 local t = Instance.new("Tool", player.Backpack); t.Name, t.Grip = "DRSSTC IGBT 460", CFrame.new(0, -0.5, 0.2)
