@@ -280,29 +280,95 @@ local function ganTesla()
         local goc = math.rad(d * (360/16))
         local dot = Instance.new("Part", cumTesla); dot.Size, dot.CFrame, dot.Color, dot.Material, dot.Shape, dot.Anchored = Vector3.new(0.98, 0.98, 0.98)*S, tamCoil*CFrame.new(math.cos(goc)*1.15*S, 5.1*S, math.sin(goc)*1.15*S), Color3.fromRGB(225, 232, 240), Enum.Material.Metal, Enum.PartType.Ball, true
     end
-    local kim = Instance.new("Part", cumTesla); kim.Size, kim.CFrame, kim.Color, kim.Material, kim.Anchored = Vector3.new(0.95, 0.08, 0.08)*S, toroidTesla.CFrame*CFrame.new(0, 1.95*S, 0), Color3.fromRGB(240, 245, 255), Enum.Material.Neon, true
+    local kim = Instance.new("Part", cumTesla); kim.Size, kim.CFrame, kim.Color, kim.Material, kim.Anchored = Vector3.new(0.95, 0.08, 0.08)*S, toroidTesla.CFrame*CFrame.new(0, local poolTiaTesla = {}
+local function ganTesla()
+    if teslaGan then return end
+    teslaGan, teslaChay, nhietIGBT = true, false, 30; sndGan:Play(); cumTesla = Instance.new("Model", model)
+    deTesla.Size = Vector3.new(10.5, 0.3, 6.2)*S
+    deTesla.CFrame = matBan.CFrame * CFrame.new(17.5*S, 0.35*S, 0)
+    local bCFrame = deTesla.CFrame * CFrame.new(0, 0.15*S, 0)
 
-    denTesla = Instance.new("PointLight", toroidTesla); denTesla.Color, denTesla.Range, denTesla.Brightness = Color3.fromRGB(30, 140, 255), 48, 0
+    -- 1. BO MẠCH CẦU H IGBT SIÊU TO & LINH KIỆN KHỔNG LỒ
+    local pcb = Instance.new("Part", cumTesla); pcb.Size, pcb.CFrame, pcb.Color, pcb.Material, pcb.Anchored = Vector3.new(6.4, 0.25, 5.2)*S, bCFrame*CFrame.new(-1.8*S, 0.25*S, 0), Color3.fromRGB(14, 90, 48), Enum.Material.SmoothPlastic, true
+
+    -- Khối tản nhiệt nhôm 7 cánh + 4 con IGBT/IRFP460 to rõ
+    tanNhietIGBT = Instance.new("Part", cumTesla); tanNhietIGBT.Size, tanNhietIGBT.CFrame, tanNhietIGBT.Color, tanNhietIGBT.Material, tanNhietIGBT.Anchored = Vector3.new(2.2, 1.8, 4.4)*S, pcb.CFrame*CFrame.new(-1.8*S, 1.0*S, 0), Color3.fromRGB(190, 198, 208), Enum.Material.Metal, true
+    for r = 1, 7 do
+        local canh = Instance.new("Part", cumTesla); canh.Size, canh.CFrame, canh.Color, canh.Material, canh.Anchored = Vector3.new(0.16, 1.85, 4.45)*S, tanNhietIGBT.CFrame*CFrame.new((-0.9 + (r-1)*0.3)*S, 0.05*S, 0), Color3.fromRGB(150, 158, 168), Enum.Material.Metal, true
+    end
+    for i = 1, 4 do
+        local zOff = (-1.65 + (i-1)*1.1)*S
+        local igbt = Instance.new("Part", cumTesla); igbt.Size, igbt.CFrame, igbt.Color, igbt.Material, igbt.Anchored = Vector3.new(0.32, 0.95, 0.65)*S, tanNhietIGBT.CFrame*CFrame.new(1.25*S, -0.05*S, zOff), Color3.fromRGB(22, 22, 26), Enum.Material.SmoothPlastic, true
+        local chan = Instance.new("Part", cumTesla); chan.Size, chan.CFrame, chan.Color, chan.Material, chan.Anchored = Vector3.new(0.12, 0.6, 0.5)*S, igbt.CFrame*CFrame.new(0, -0.65*S, 0), Color3.fromRGB(220, 225, 230), Enum.Material.Metal, true
+    end
+
+    -- Cầu chỉnh lưu 4 Diode to + Dàn 6 Điện trở vạch màu
+    for d = 1, 4 do
+        local zD = (-1.8 + (d-1)*0.55)*S
+        local dio = Instance.new("Part", cumTesla); dio.Size, dio.CFrame, dio.Color, dio.Material, dio.Shape, dio.Anchored = Vector3.new(0.55, 0.25, 0.25)*S, pcb.CFrame*CFrame.new(-0.15*S, 0.28*S, zD), Color3.fromRGB(25, 25, 28), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, true
+        local vach = Instance.new("Part", cumTesla); vach.Size, vach.CFrame, vach.Color, vach.Material, vach.Shape, vach.Anchored = Vector3.new(0.12, 0.26, 0.26)*S, dio.CFrame*CFrame.new(0.18*S, 0, 0), Color3.fromRGB(225, 230, 235), Enum.Material.Metal, Enum.PartType.Cylinder, true
+    end
+    for res = 1, 6 do
+        local rPart = Instance.new("Part", cumTesla); rPart.Size, rPart.CFrame, rPart.Color, rPart.Material, rPart.Shape, rPart.Anchored = Vector3.new(0.52, 0.2, 0.2)*S, pcb.CFrame*CFrame.new((-0.35 + ((res-1)%2)*0.65)*S, 0.25*S, (0.45 + math.floor((res-1)/2)*0.55)*S), Color3.fromRGB(220, 190, 135), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, true
+        local vongMau = Instance.new("Part", cumTesla); vongMau.Size, vongMau.CFrame, vongMau.Color, vongMau.Material, vongMau.Shape, vongMau.Anchored = Vector3.new(0.1, 0.21, 0.21)*S, rPart.CFrame, (res % 2 == 0) and Color3.fromRGB(225, 40, 40) or Color3.fromRGB(40, 125, 225), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, true
+    end
+
+    -- Cuộn cảm lọc nguồn lõi xuyến & Biến áp xung GDT
+    local loiCam = Instance.new("Part", cumTesla); loiCam.Size, loiCam.CFrame, loiCam.Color, loiCam.Material, loiCam.Shape, loiCam.Anchored = Vector3.new(0.48, 1.1, 1.1)*S, pcb.CFrame*CFrame.new(1.0*S, 0.65*S, -1.6*S)*CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(45, 50, 58), Enum.Material.Metal, Enum.PartType.Cylinder, true
+    local dayCam = Instance.new("Part", cumTesla); dayCam.Size, dayCam.CFrame, dayCam.Color, dayCam.Material, dayCam.Shape, dayCam.Anchored = Vector3.new(0.54, 1.18, 1.18)*S, loiCam.CFrame, Color3.fromRGB(220, 120, 45), Enum.Material.CorrodedMetal, Enum.PartType.Cylinder, true
+    local gdt = Instance.new("Part", cumTesla); gdt.Size, gdt.CFrame, gdt.Color, gdt.Material, gdt.Shape, gdt.Anchored = Vector3.new(0.42, 0.85, 0.85)*S, pcb.CFrame*CFrame.new(1.0*S, 0.55*S, 1.6*S)*CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(210, 160, 40), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, true
+
+    -- 2 Tụ lọc bus khổng lồ & Dàn 8 tụ cộng hưởng MMC đỏ
+    for t = 1, 2 do
+        local tuBus = Instance.new("Part", cumTesla); tuBus.Size, tuBus.CFrame, tuBus.Color, tuBus.Material, tuBus.Shape, tuBus.Anchored = Vector3.new(1.75, 1.15, 1.15)*S, pcb.CFrame*CFrame.new(1.0*S, 0.95*S, (-0.65 + (t-1)*1.3)*S)*CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(20, 70, 155), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, true
+    end
+    for m = 1, 8 do
+        local mmc = Instance.new("Part", cumTesla); mmc.Size, mmc.CFrame, mmc.Color, mmc.Material, mmc.Anchored = Vector3.new(0.4, 0.58, 0.72)*S, pcb.CFrame*CFrame.new(2.35*S, 0.42*S, (-1.92 + (m-1)*0.55)*S), Color3.fromRGB(215, 45, 45), Enum.Material.SmoothPlastic, true
+    end
+
+    khoiIGBT = Instance.new("Smoke", tanNhietIGBT); khoiIGBT.Color, khoiIGBT.Size, khoiIGBT.Enabled = Color3.fromRGB(40, 40, 40), 3.2, false
+    luaIGBT = Instance.new("Fire", tanNhietIGBT); luaIGBT.Size, luaIGBT.Heat, luaIGBT.Enabled = 4.0, 12, false
+
+    -- 2. CUỘN SƠ CẤP ỐNG ĐỒNG TO RÕ NỔI BẬT & CUỘN THỨ CẤP CAO MỊN
+    local tamCoil = bCFrame * CFrame.new(3.1*S, 0.25*S, 0)
+    local deMica = Instance.new("Part", cumTesla); deMica.Size, deMica.CFrame, deMica.Color, deMica.Material, deMica.Transparency, deMica.Anchored = Vector3.new(3.6, 0.15, 3.6)*S, tamCoil*CFrame.new(0, 0.12*S, 0), Color3.fromRGB(210, 235, 255), Enum.Material.Glass, 0.35, true
+
+    -- Cuộn thứ cấp cao 6.2 studs, dây đồng mịn
+    local ongLoi = Instance.new("Part", cumTesla); ongLoi.Size, ongLoi.CFrame, ongLoi.Color, ongLoi.Material, ongLoi.Shape, ongLoi.Anchored = Vector3.new(6.2, 1.35, 1.35)*S, tamCoil*CFrame.new(0, 3.2*S, 0)*CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(190, 90, 35), Enum.Material.CorrodedMetal, Enum.PartType.Cylinder, true
+    for v = 1, 20 do
+        local gan = Instance.new("Part", cumTesla); gan.Size, gan.CFrame, gan.Color, gan.Material, gan.Shape, gan.Anchored = Vector3.new(0.08, 1.4, 1.4)*S, tamCoil*CFrame.new(0, (0.45 + v*0.28)*S, 0)*CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(230, 125, 50), Enum.Material.Metal, Enum.PartType.Cylinder, true
+    end
+
+    -- Cuộn sơ cấp: 5 vòng ống đồng dày sáng bóng xếp tầng hình nón lộ hẳn ra ngoài
+    for c = 1, 5 do
+        local banKinhSo = (2.1 + c*0.32)*S
+        local vongSo = Instance.new("Part", cumTesla); vongSo.Size, vongSo.CFrame, vongSo.Color, vongSo.Material, vongSo.Shape, vongSo.Anchored = Vector3.new(0.24, banKinhSo, banKinhSo)*S, tamCoil*CFrame.new(0, (0.35 + c*0.26)*S, 0)*CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(245, 145, 60), Enum.Material.Metal, Enum.PartType.Cylinder, true
+        local lopTrong = Instance.new("Part", cumTesla); lopTrong.Size, lopTrong.CFrame, lopTrong.Color, lopTrong.Material, lopTrong.Shape, lopTrong.Anchored = Vector3.new(0.26, banKinhSo - 0.36*S, banKinhSo - 0.36*S)*S, vongSo.CFrame, Color3.fromRGB(30, 32, 36), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, true
+    end
+
+    -- 3. TOPLOAD TOROID VÀNH XUYẾN ĐẸP + KIM PHÓNG SÉT
+    toroidTesla = Instance.new("Part", cumTesla); toroidTesla.Size, toroidTesla.CFrame, toroidTesla.Color, toroidTesla.Material, toroidTesla.Shape, toroidTesla.Anchored = Vector3.new(0.95, 1.85, 1.85)*S, tamCoil*CFrame.new(0, 6.5*S, 0)*CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(215, 222, 232), Enum.Material.Metal, Enum.PartType.Cylinder, true
+    for d = 1, 20 do
+        local goc = math.rad(d * (360/20))
+        local dot = Instance.new("Part", cumTesla); dot.Size, dot.CFrame, dot.Color, dot.Material, dot.Shape, dot.Anchored = Vector3.new(1.05, 1.05, 1.05)*S, tamCoil*CFrame.new(math.cos(goc)*1.3*S, 6.5*S, math.sin(goc)*1.3*S), Color3.fromRGB(230, 236, 245), Enum.Material.Metal, Enum.PartType.Ball, true
+    end
+    local kim = Instance.new("Part", cumTesla); kim.Size, kim.CFrame, kim.Color, kim.Material, kim.Anchored = Vector3.new(1.1, 0.08, 0.08)*S, toroidTesla.CFrame*CFrame.new(0, 2.25*S, 0), Color3.fromRGB(240, 245, 255), Enum.Material.Neon, true
+
+    denTesla = Instance.new("PointLight", toroidTesla); denTesla.Color, denTesla.Range, denTesla.Brightness = Color3.fromRGB(30, 140, 255), 52, 0
     sndTesla = Instance.new("Sound", toroidTesla); sndTesla.SoundId, sndTesla.Looped, sndTesla.Volume = "rbxassetid://9113115842", true, 0; sndTesla:Play()
 
-    -- 4. Tạo sẵn rổ 24 đoạn tia sét 3 lớp (Tái sử dụng 100% chống lag)
+    -- 4. Rổ 16 đoạn tia sét thanh mảnh, sắc nét (chống chằng chịt)
     poolTiaTesla = {}
-    for p = 1, 24 do
-        local vo = Instance.new("Part", cumTesla); vo.Anchored, vo.CanCollide, vo.Material, vo.Color, vo.Transparency = true, false, Enum.Material.Neon, Color3.fromRGB(20, 110, 255), 1
-        local loi = Instance.new("Part", cumTesla); loi.Anchored, loi.CanCollide, loi.Material, loi.Color, loi.Transparency = true, false, Enum.Material.Neon, Color3.fromRGB(220, 245, 255), 1
+    for p = 1, 16 do
+        local vo = Instance.new("Part", cumTesla); vo.Anchored, vo.CanCollide, vo.Material, vo.Color, vo.Transparency = true, false, Enum.Material.Neon, Color3.fromRGB(25, 125, 255), 1
+        local loi = Instance.new("Part", cumTesla); loi.Anchored, loi.CanCollide, loi.Material, loi.Color, loi.Transparency = true, false, Enum.Material.Neon, Color3.fromRGB(235, 250, 255), 1
         table.insert(poolTiaTesla, {Vo = vo, Loi = loi})
     end
 
-    dTS1 = noiDay(cocOut1, Vector3.new(0,0,0.4), pcb, Vector3.new(-1.9, 0.1, -1.0), Color3.fromRGB(220, 45, 45), 0.18)
-    dTS2 = noiDay(cocOut2, Vector3.new(0,0,0.4), pcb, Vector3.new(-1.9, 0.1, 1.0), Color3.fromRGB(35, 35, 40), 0.18)
-    local pr = Instance.new("ProximityPrompt", toroidTesla); pr.ActionText, pr.RequiresLineOfSight, pr.MaxActivationDistance = "Thao Cuon Tesla", false, 16
+    dTS1 = noiDay(cocOut1, Vector3.new(0,0,0.4), pcb, Vector3.new(-2.9, 0.15, -1.6), Color3.fromRGB(220, 45, 45), 0.2)
+    dTS2 = noiDay(cocOut2, Vector3.new(0,0,0.4), pcb, Vector3.new(-2.9, 0.15, 1.6), Color3.fromRGB(35, 35, 40), 0.2)
+    local pr = Instance.new("ProximityPrompt", toroidTesla); pr.ActionText, pr.RequiresLineOfSight, pr.MaxActivationDistance = "Thao Cuon Tesla", false, 18
     pr.Triggered:Connect(function() teslaGan = false; dTS1:Destroy(); dTS2:Destroy(); cumTesla:Destroy(); poolTiaTesla = {}; taoToolTesla() end)
-end
-taoToolBA2 = function()
-    local t = Instance.new("Tool", player.Backpack); t.Name, t.Grip = "Bien Ap Phu MOT", CFrame.new(0, -0.4, 0.3)
-    local h = Instance.new("Part", t); h.Name, h.Size, h.Color, h.Material = "Handle", Vector3.new(1.6, 1.4, 0.8), Color3.fromRGB(75, 80, 85), Enum.Material.Metal
-    local cuon = Instance.new("Part", t); cuon.Size, cuon.Color, cuon.Material, cuon.CanCollide, cuon.Massless = Vector3.new(0.9, 1.0, 1.05), Color3.fromRGB(200, 115, 50), Enum.Material.CorrodedMetal, false, true; cuon.CFrame = h.CFrame; local w = Instance.new("WeldConstraint", cuon); w.Part0, w.Part1 = h, cuon
-        t.Activated:Connect(function() if hrp and (hrp.Position - matBan.Position).Magnitude <= 45 then t:Destroy(); ganBA2() end end)
 end
 taoToolDen = function()
     local t = Instance.new("Tool", player.Backpack); t.Name = "Bong Den 12V"
