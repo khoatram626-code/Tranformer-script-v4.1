@@ -213,8 +213,6 @@ local function ganHanDiem()
     local pr = Instance.new("ProximityPrompt", m1); pr.ActionText, pr.RequiresLineOfSight = "Thao Kep Han Diem", false
     pr.Triggered:Connect(function() hanGan = false; dH1:Destroy(); dH2:Destroy(); cumHan:Destroy(); taoToolHan() end)
 end
-
-local function ganTesla()
 local poolTiaTesla = {}
 local function ganTesla()
     if teslaGan then return end
