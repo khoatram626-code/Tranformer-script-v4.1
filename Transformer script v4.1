@@ -300,12 +300,6 @@ local function ganTesla()
     local pr = Instance.new("ProximityPrompt", toroidTesla); pr.ActionText, pr.RequiresLineOfSight, pr.MaxActivationDistance = "Thao Cuon Tesla", false, 16
     pr.Triggered:Connect(function() teslaGan = false; dTS1:Destroy(); dTS2:Destroy(); cumTesla:Destroy(); poolTiaTesla = {}; taoToolTesla() end)
 end
-    dTS1 = noiDay(cocOut1, Vector3.new(0,0,0.4), pcb, Vector3.new(-0.8, 0.1, 0), Color3.fromRGB(220, 45, 45), 0.15)
-    dTS2 = noiDay(cocOut2, Vector3.new(0,0,0.4), pcb, Vector3.new(-0.8, 0.1, 0.3), Color3.fromRGB(35, 35, 40), 0.15)
-    local pr = Instance.new("ProximityPrompt", toroidTesla); pr.ActionText, pr.RequiresLineOfSight, pr.MaxActivationDistance = "Thao Cuon Tesla", false, 14
-    pr.Triggered:Connect(function() teslaGan = false; dTS1:Destroy(); dTS2:Destroy(); cumTesla:Destroy(); taoToolTesla() end)
-end
-
 taoToolBA2 = function()
     local t = Instance.new("Tool", player.Backpack); t.Name, t.Grip = "Bien Ap Phu MOT", CFrame.new(0, -0.4, 0.3)
     local h = Instance.new("Part", t); h.Name, h.Size, h.Color, h.Material = "Handle", Vector3.new(1.6, 1.4, 0.8), Color3.fromRGB(75, 80, 85), Enum.Material.Metal
@@ -431,7 +425,7 @@ RunService.Heartbeat:Connect(function(dt)
         if luaMot then luaMot.Enabled = false end; if tiaLuaMot then tiaLuaMot.Rate = 0 end
         if tiaHan then tiaHan.Rate = 0 end; if luaHan then luaHan.Brightness = 0 end; if diemHan then diemHan.Transparency = 1 end
         if denTesla then denTesla.Brightness = 0 end; if sndTesla then sndTesla.Volume = 0 end
-        for _, tia in ipairs(danhSachTiaBeam) do tia.Beam.Enabled = false end
+        for _, item in ipairs(poolTiaTesla) do item.Vo.Transparency, item.Loi.Transparency = 1, 1 end
         sndChay.Volume = (bienApChay and nhietDo > 130) and 0.9 or 0
         nhietDo = math.max(30, nhietDo - dt * 8); if anhSangDen then anhSangDen.Brightness = 0 end
         lbl.TextColor3 = bienApChay and Color3.fromRGB(255, 70, 70) or Color3.fromRGB(160, 160, 160)
@@ -537,39 +531,58 @@ RunService.Heartbeat:Connect(function(dt)
             if not phongCaoAp then sndArc.Volume, sndArc.PlaybackSpeed = math.clamp(0.5 + cs * 0.35, 0.5, 1.4), math.random(85, 125)/100 end
         else diemHan.Transparency, tiaHan.Rate, luaHan.Brightness = 1, 0, 0 end
     end
-if teslaGan and cumTesla and toroidTesla then
-if not teslaChay and vThuc >= 24 then
-if vThuc > 145 then
-teslaChay = true; tanNhietIGBT.Color = Color3.fromRGB(30, 30, 32); khoiIGBT.Enabled, luaIGBT.Enabled = true, true; denTesla.Brightness, sndTesla.Volume = 0, 0
-for _, tia in ipairs(danhSachTiaBeam) do tia.Beam.Enabled = false end; sndNo:Play()
-task.delay(3.5, function() if luaIGBT then luaIGBT.Enabled = false end end)
-else
-nhietIGBT = nhietIGBT + dt * (vThuc * 0.14) - dt * ((nhietIGBT - 30) * 0.2); khoiIGBT.Enabled = nhietIGBT > 110
-if nhietIGBT >= 175 then
-teslaChay = true; tanNhietIGBT.Color = Color3.fromRGB(30, 30, 32); luaIGBT.Enabled = true
-for _, tia in ipairs(danhSachTiaBeam) do tia.Beam.Enabled = false end; sndNo:Play()
-task.delay(3.5, function() if luaIGBT then luaIGBT.Enabled = false end end)
-else
-local mucManh = math.clamp((vThuc - 20) / 80, 0.2, 1.5); denTesla.Brightness = math.random(3, 9) * mucManh
-sndTesla.Volume, sndTesla.PlaybackSpeed = math.clamp(0.4 + mucManh * 0.5, 0.4, 1.1), math.random(120, 175) / 100
-if (tick() % 0.05) < dt then
-for idx, tia in ipairs(danhSachTiaBeam) do
-local hienTia = (idx == 1) or (math.random() < (0.35 + mucManh * 0.35)); tia.Beam.Enabled = hienTia
-if hienTia then
-local goc, banKinh = math.rad(math.random(0, 360)), math.random(3, math.floor(6 + mucManh * 7)) * S
-tia.A0.Position = Vector3.new(0, math.cos(goc) * 1.1 * S, math.sin(goc) * 1.1 * S)
-tia.A1.WorldPosition = deTesla.Position + Vector3.new(math.cos(goc) * banKinh, 0.2 * S, math.sin(goc) * banKinh)
-tia.Beam.CurveSize0, tia.Beam.CurveSize1 = math.random(-4, 4) * mucManh, math.random(-4, 4) * mucManh
-end
-end
-end
-end
-end
-else
-nhietIGBT = math.max(30, nhietIGBT - dt * 15); denTesla.Brightness = 0; if sndTesla then sndTesla.Volume = 0 end
-if khoiIGBT then khoiIGBT.Enabled = teslaChay end; for _, tia in ipairs(danhSachTiaBeam) do tia.Beam.Enabled = false end
-end
-end
+    if teslaGan and cumTesla and toroidTesla then
+        if not teslaChay and vThuc >= 24 then
+            if vThuc > 145 then
+                teslaChay = true; tanNhietIGBT.Color = Color3.fromRGB(30, 30, 32); khoiIGBT.Enabled, luaIGBT.Enabled = true, true; denTesla.Brightness, sndTesla.Volume = 0, 0
+                for _, item in ipairs(poolTiaTesla) do item.Vo.Transparency, item.Loi.Transparency = 1, 1 end; sndNo:Play()
+                task.delay(3.5, function() if luaIGBT then luaIGBT.Enabled = false end end)
+            else
+                nhietIGBT = nhietIGBT + dt * (vThuc * 0.14) - dt * ((nhietIGBT - 30) * 0.2); khoiIGBT.Enabled = nhietIGBT > 110
+                if nhietIGBT >= 175 then
+                    teslaChay = true; tanNhietIGBT.Color = Color3.fromRGB(30, 30, 32); luaIGBT.Enabled = true
+                    for _, item in ipairs(poolTiaTesla) do item.Vo.Transparency, item.Loi.Transparency = 1, 1 end; sndNo:Play()
+                    task.delay(3.5, function() if luaIGBT then luaIGBT.Enabled = false end end)
+                else
+                    local mucManh = math.clamp((vThuc - 20) / 70, 0.25, 1.8)
+                    denTesla.Brightness = math.random(5, 14) * mucManh
+                    sndTesla.Volume, sndTesla.PlaybackSpeed = math.clamp(0.45 + mucManh * 0.5, 0.45, 1.2), math.random(125, 180) / 100
+
+                    if (tick() % 0.045) < dt then
+                        for _, item in ipairs(poolTiaTesla) do item.Vo.Transparency, item.Loi.Transparency = 1, 1 end
+                        local soTia = math.clamp(math.floor(1 + mucManh * 2), 1, 3)
+                        local idxPool = 1
+                        for s = 1, soTia do
+                            local goc = math.rad(math.random(0, 360))
+                            local diemDau = toroidTesla.Position + Vector3.new(math.cos(goc)*1.5*S, 0, math.sin(goc)*1.5*S)
+                            local tamXa = math.random(7, math.floor(11 + mucManh * 11)) * S
+                            local diemCuoi = diemDau + Vector3.new(math.cos(goc)*tamXa, math.random(-5, 6)*S, math.sin(goc)*tamXa)
+                            local soKhuc = 7
+                            local cur = diemDau
+                            for k = 1, soKhuc do
+                                if idxPool > #poolTiaTesla then break end
+                                local t = k / soKhuc
+                                local giat = (k == soKhuc) and Vector3.new(0,0,0) or Vector3.new(math.random(-18,18)/10, math.random(-15,20)/10, math.random(-18,18)/10) * (0.7 + mucManh*0.4)
+                                local nxt = diemDau:Lerp(diemCuoi, t) + giat
+                                local dai = (nxt - cur).Magnitude
+                                local mid = CFrame.lookAt((cur + nxt)/2, nxt)
+                                local doDay = math.clamp((0.26 - t*0.14) * mucManh, 0.08, 0.42)
+                                local p = poolTiaTesla[idxPool]
+                                p.Vo.Size, p.Vo.CFrame, p.Vo.Transparency = Vector3.new(doDay*2.3, doDay*2.3, dai + 0.15), mid, 0.32
+                                p.Loi.Size, p.Loi.CFrame, p.Loi.Transparency = Vector3.new(doDay*0.85, doDay*0.85, dai + 0.1), mid, 0
+                                cur = nxt
+                                idxPool = idxPool + 1
+                            end
+                        end
+                    end
+                end
+            end
+        else
+            nhietIGBT = math.max(30, nhietIGBT - dt * 15); denTesla.Brightness = 0; if sndTesla then sndTesla.Volume = 0 end
+            if khoiIGBT then khoiIGBT.Enabled = teslaChay end
+            for _, item in ipairs(poolTiaTesla) do item.Vo.Transparency, item.Loi.Transparency = 1, 1 end
+        end
+    end
 local tt, rung = dangKeoSet and string.format("KEO HO QUANG (Max %.0fm)", maxKeo) or (phongCaoAp and string.format("PHONG DIEN (Max %.0fm)", maxKeo) or "HOAT DONG EM"), congHuongTu and 0.055 or (phongCaoAp and 0.015 or 0.006)
 sndRe.PlaybackSpeed = math.clamp(Config.TanSo / 60, 0.5, 1.5); khoi1.Enabled, lua1.Enabled = nhietDo > 85, nhietDo > 130
 sndChay.Volume = ((nhietDo > 130) or (luaMot and luaMot.Enabled) or (luaIGBT and luaIGBT.Enabled)) and 0.85 or 0
